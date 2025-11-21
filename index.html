@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Historia de Amor Mejorada</title>
+<style>
+  body {
+      margin: 0; padding: 0;
+      background: black;
+      overflow-y: auto;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+  }
+  .btn {
+      padding: 12px 25px;
+      background: #ff4d6d;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 0, 102, 0.8);
+      transition: 0.3s;
+      margin: 15px auto;
+      display: inline-block;
+      user-select: none;
+  }
+  .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 20px rgba(255, 0, 150, 1);
+  }
+  .heart {
+      position: absolute;
+      font-size: 22px;
+      color: white;
+      opacity: 0.8;
+      user-select: none;
+      pointer-events: none;
+      animation: rise 4s linear infinite;
+      animation-timing-function: ease-in-out;
+      mix-blend-mode: screen;
+  }
+  @keyframes rise {
+      0% { transform: translateY(20px); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-120vh); opacity: 0; }
+  }
+  .star {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: spin 8s linear infinite;
+  }
+  @keyframes spin {
+      from {transform: rotate(0deg);}
+      to {transform: rotate(360deg);}
+  }
+  #contador {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 24px;
+      margin: 20px auto;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 15px;
+      width: 250px;
+      position: relative;
+      display: inline-block;
+      overflow: visible;
+  }
+  #welcomeText, #hijitaText, #poemaContainer, #questions, #textSection, #kiritoBox, #finalQuestion {
+      margin: 30px auto;
+      width: 80%;
+      font-size: 22px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 20px;
+      font-family: 'Times New Roman';
+      line-height: 1.4em;
+      position: relative;
+  }
+  #hijitaImage {
+      margin-top: 15px;
+      width: 300px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px #ff4d6d;
+  }
+  #dogRain {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 10;
+  }
+  .dogEmoji {
+      position: absolute;
+      font-size: 22px;
+      animation: fall 5s linear forwards;
+      color: #fff;
+      filter: drop-shadow(0 0 2px #ff4d6d);
+  }
+  #stickerRain {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 20;
+  }
+  .loveTextSticker {
+      position: absolute;
+      font-size: 20px;
+      color: #ff4d6d;
+      font-weight: bold;
+      user-select: none;
+      animation: fallLove 6s linear forwards;
+      white-space: nowrap;
+      filter: drop-shadow(0 0 4px #ff6f9f);
+  }
+  @keyframes fallLove {
+      0% { top: -30px; opacity: 1; }
+      100% { top: 110vh; opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div id="startScreen" style="margin-top: 40px;">
+  <button id="startBtn" class="btn" aria-label="Comenzar historia de amor">❤️ Comenzar historia de amor ❤️</button>
+</div>
+
+<div id="welcomeText" style="display:none;" aria-live="polite">
+  Bienvenida, my baby ❤️🫶 Esta página es solo para ti, mi amor. Aquí guardo todo lo que siento por ti y todo lo que hemos vivido desde que llegaste a mi vida ❤️✨️
+</div>
+
+<div id="contador" style="display:none;" aria-live="polite">
+  <div style="position: relative; display: inline-block;">
+    Tiempo juntos: <span id="timeTogether">Cargando...</span>
+    <div class="star" style="top: -12px; left: -12px; width: 8px; height: 8px; animation-duration: 6s;"></div>
+    <div class="star" style="top: -12px; right: -12px; width: 10px; height: 10px; animation-duration: 8s;"></div>
+    <div class="star" style="bottom: -12px; left: -12px; width: 6px; height: 6px; animation-duration: 5s;"></div>
+    <div class="star" style="bottom: -12px; right: -12px; width: 9px; height: 9px; animation-duration: 7s;"></div>
+  </div>
+</div>
+
+<div id="hijitaText" style="display:none;" aria-label="Sobre tu hijita con emoji perrito">
+  Tu hijita también forma parte de mi corazón 🐶, aunque siempre me olvido el nombre jeje 🖤🤍🐾<br>
+  <img id="hijitaImage" src="URL_DE_LA_IMAGEN_AQUI" alt="Tu hijita" />
+</div>
+
+<div id="dogRain"></div>
+
+<div id="poemaContainer" style="display:none;">
+  <div>no seré poeta pero...</div>
+  <div id="poemText">En cada batalla que enfrento,<br>
+    en cada riesgo que asumo,<br>
+    tu esencia es mi fuerza silenciosa,<br>
+    la razón por la que nunca caigo
+  </div>
+  <div style="font-size: 30px; margin-top: 10px;">⚔️❤️</div>
+</div>
+
+<div id="questions" style="display:none;" aria-live="polite"></div>
+
+<div id="textSection" style="display:none;">
+  <div id="loveText" tabindex="0">Bueno mi amor...esta la verdad no sera un texto...sera una forma de mostrarte mi amor...un amor que a deseado hacerte feliz desde el primer dia que te e conocido ya que vi en ti lo que no e visto en ninguna...vi lo mucho que te esfuerzas...lo tan feliz que eres, y la sinceridad que solo tu sabes demostrar ya que actualmente en un mundo tan mrd, nunca e podido creer que una chica como usted pudiera existir aun pero mire...ahora tengo la oportunidad de tener...no solo una niña, si no que una mujer que de verdad puede hacerme feliz y puede darme una relación que tanto e soñado ya que si algo se, es que perderla a usted, seria perderme a mi mismo, ya que usted me enseñó que es mejor sentir dolor sabiendo la verdadera realidad, y la realidad en la que quiero vivir es en aquella en la que eres, no solo mi novia, si no que también mi esposa❤️mi mujer❤️mi niña❤️mi amor❤️mi vida❤️mi cielo❤️mi esperanza❤️mi luz en la oscuridad❤️ mi salvación ❤️mi escudo❤️ mi protección ❤️mi felicidad ❤️mi alegria❤️mis motivos para ser feliz❤️ mi motivacion❤️ mi motivo por el que quiero esforzarme en tener una y muchas vida contigo ya que si algo se, es que mujeres, mujeres se pueden conseguir en todos lados pero ese es el problema...yo no quiero mujeres, te quiero a ti, ya que mi corazon sabe que estaría mintiendo si digo que me siento feliz con otras mujeres, ya que si algo se es que quien estara a mi lado, no seran las otras, seras tu, quien se quedará, no seran ellas, seras tu, quien me amara de verdad, no seran ellas, seras tu, entonces si te digo te amo...es porque amo todo de ti, amo tu risa, amo tu forma de ser, amo cuando eres feliz, amo cada version tuya ya que cada version tuya es literalmente amar cada particula de ti, y si eso no es amar, entonces no se que es, y la verdad yo no vine aqui solamente para ser tu novio, NO....vine porque quiero demostrarte que aveces no estas en donde en verdad te aman como tu quisieras y que tampoco aman ala persona por la que darías todo, y por eso estoy aqui, ya que estoy arto de no ser valorado, estoy arto de este mundo de mrd, estoy arto de que nadie sepa valorar de verdad, de que nadie ame con el corazon, pero eso aun asi nunca a cambiado mi forma de ser ya que yo se que mi forma de ser va a ser feliz ala chica que sepa lo que valgo y lo que doy y quiero y deseo que esa seas tu y mas nadie, ya que si algo se, es que cada parte de mi, quiere estar a tu lado y ser tu refugio donde puedas descansar en paz❤️ ser tu paz, donde no puedas sentir temor o cansancio ❤️ ser tu lugar feliz, donde nada ni nadie pueda hacerte daño o herirte❤️ ser tu persona de confianza, que tu sepas que no te criticare, te apoyare❤️ no te molestare, te ayudare❤️‍🩹 no te lastimare, te sanare❤️‍🩹 no te traicionare, estare en las buenas y en las malas❤️ no te ilucionare, te dare el cielo y la tierra y el mundo si eso deseas❤️ no te hare llorar, hare que cada lágrima sea de felicidad y sinceridad❤️ no te hundire, te sacare de lugares de donde nadie se atreveria ni a ver❤️ no te reconstruire, te dejare ver que siempre estuviste contruida y solo nesesitabas ser valorada de verdad❤️ y...te dare un amor...que no podras encontrar en ningun otro lado❤️🫶...</div>
+</div>
+
+<div id="kiritoBox" style="display:none;">
+  <img src="kirito.png" width="180" alt="Kirito"/>
+  <p>"Desde ahora mi vida te pertenece soy tuyo puedes hacer conmigo lo que quieras solo déjame permanecer a tu lado"</p>
+  <p class="subText">de mi para ti mi amor❤️</p>
+</div>
+
+<div id="finalQuestion" style="display:none; font-family: 'Georgia', serif; margin-top: 80px;">
+  <div style="font-size: 28px; margin-bottom: 20px;">¿Formarías una vida junto a mi?</div>
+  <button id="finalYes" class="btn">Sí</button>
+  <button id="finalNo" class="btn">No</button>
+</div>
+
+<div id="dogRain"></div>
+<div id="stickerRain"></div>
+
+<script>
+  function spawnHearts() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (18 + Math.random()*14) + "px";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+    heart.style.top = (100 + Math.random()*20) + "vh";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+  let heartsInterval = setInterval(spawnHearts, 150);
+
+  // Perritos lluvia
+  const dogRain = document.getElementById('dogRain');
+  let dogInterval;
+  function spawnDog(){
+    const d = document.createElement("div");
+    d.className = "dogEmoji";
+    d.innerHTML = "🐶";
+    d.style.left = Math.random() * window.innerWidth + "px";
+    d.style.fontSize = (20 + Math.random()*14) + "px";
+    dogRain.appendChild(d);
+    let top = -30;
+    const speed = 2 + Math.random()*2;
+    function fall(){
+      top += speed;
+      if(top > window.innerHeight){
+        dogRain.removeChild(d);
+      } else {
+        d.style.top = top + "px";
+        requestAnimationFrame(fall);
+      }
+    }
+    fall();
+  }
+
+  const startBtn = document.getElementById("startBtn");
+  let stage = 0;
+
+  startBtn.onclick = () => {
+    startBtn.style.animation = "fadeOut 1s forwards";
+    setTimeout(() => {
+      startBtn.style.display = "none";
+      showWelcome();
+    }, 900);
+  };
+
+  function showWelcome(){
+    document.getElementById("welcomeText").style.display = "block";
+    stage = 1;
+    document.getElementById("welcomeText").onclick = () => {
+      document.getElementById("welcomeText").style.display = "none";
+      showCountdown();
+    };
+  }
+
+  function showCountdown(){
+    document.getElementById("contador").style.display = "block";
+    stage = 2;
+    updateTimeTogether();
+    setTimeout(() => {
+      document.getElementById("contador").onclick = () => {
+        document.getElementById("contador").style.display = "none";
+        stopStars();
+        showHijita();
+      };
+    }, 4000);
+  }
+
+  function updateTimeTogether(){
+    const startDate = new Date(2025, 9, 20, 3, 0, 0);
+    const now = new Date();
+    let diff = now - startDate;
+    if(diff < 0) diff = 0;
+    const days = Math.floor(diff / (1000*60*60*24));
+    const hours = Math.floor((diff / (1000*60*60)) % 24);
+    const minutes = Math.floor((diff / (1000*60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+    const formatted = `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+    document.getElementById("timeTogether").innerText = formatted;
+    if(stage === 2) setTimeout(updateTimeTogether, 1000);
+  }
+  function pad(n){ return n < 10 ? '0'+n : n; }
+
+  function stopStars(){
+    const stars = document.querySelectorAll("#contador .star");
+    stars.forEach(star => star.style.animationPlayState = 'paused');
+  }
+
+  function showHijita(){
+    document.getElementById("hijitaText").style.display = "block";
+    stage = 3;
+    dogInterval = setInterval(spawnDog, 400);
+    document.getElementById("hijitaText").addEventListener('mouseleave', () => {
+      clearInterval(dogInterval);
+    });
+    setTimeout(() => {
+      document.getElementById("hijitaText").onclick = () => {
+        clearInterval(dogInterval);
+        dogRain.innerHTML = '';
+        document.getElementById("hijitaText").style.display = "none";
+        showPoem();
+      };
+    }, 3500);
+  }
+
+  function showPoem(){
+    document.getElementById("poemaContainer").style.display = "block";
+    stage = 4;
+    setTimeout(() => {
+      document.getElementById("poemaContainer").onclick = () => {
+        document.getElementById("poemaContainer").style.display = "none";
+        showQuestions();
+      };
+    }, 4000);
+  }
+
+  const questions = [
+    "¿Quieres comenzar esta historia a mi lado?",
+    "¿Me amas?",
+    "¿Prometes estar a mi lado?"
+  ];
+  let qIndex = 0;
+
+  function showQuestions(){
+    const box = document.getElementById("questions");
+    box.style.display = "block";
+    showQuestion();
+  }
+
+  function showQuestion(){
+    const box = document.getElementById("questions");
+    box.innerHTML = `
+      <div class="question-box" id="qBox">${questions[qIndex]}</div>
+      <br>
+      <button class="btn" onclick="answerYes(this)">Sí</button>
+      <button class="btn" onclick="answerNo()">No</button>
+      <div id="errorMsg" style="display:none;"></div>
+    `;
+  }
+
+  function answerYes(btn){
+    document.getElementById("errorMsg").style.display = "none";
+    explodeHeartsConfetti(btn);
+    if(qIndex === questions.length - 1){
+      document.getElementById("questions").innerHTML = `
+        <div class="big-heart">❤️</div>
+        <div class="question-box">${questions[qIndex]}</div>
+      `;
+      setTimeout(() => {
+        explodeConfetti();
+        goToText();
+      }, 2600);
+      return;
+    }
+    qIndex++;
+    setTimeout(showQuestion, 1200);
+  }
+
+  function answerNo(){
+    const errorMsg = document.getElementById("errorMsg");
+    errorMsg.style.display = "block";
+    errorMsg.innerText = "porfa...di que si, porfa amorcito 🥺💔";
+    errorMsg.style.animation = "shake 0.5s";
+    setTimeout(() => errorMsg.style.animation = '', 500);
+  }
+
+  function explodeHeartsConfetti(button){
+    const rect = button.getBoundingClientRect();
+    for(let i=0; i<30; i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.style.position = "fixed";
+      h.style.left = rect.left + (Math.random() * rect.width) + "px";
+      h.style.top = rect.top + (Math.random() * rect.height) + "px";
+      h.style.fontSize = (16 + Math.random()*14) + "px";
+      h.style.animationDuration = (1 + Math.random()) + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 3000);
+    }
+    explodeConfetti();
+  }
+
+  function explodeConfetti(){
+    for(let i=0; i<60; i++){
+      const c = document.createElement("div");
+      c.style.position = "fixed";
+      c.style.width = "8px";
+      c.style.height = "8px";
+      c.style.background = `hsl(${Math.random()*360}, 100%, 60%)`;
+      c.style.left = Math.random()*window.innerWidth + "px";
+      c.style.top = window.innerHeight/2 + "px";
+      c.style.borderRadius = "2px";
+      c.style.animation = "rise 3s ease-out forwards";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 3500);
+    }
+  }
+
+  function goToText(){
+    document.getElementById("questions").style.animation = "fadeOut 1.2s forwards";
+    setTimeout(() => {
+      document.getElementById("questions").style.display = "none";
+      document.getElementById("textSection").style.display = "block";
+      listenScrollToEnd();
+    }, 1300);
+  }
+
+  function listenScrollToEnd(){
+    const loveText = document.getElementById('loveText');
+    let handled = false;
+    window.addEventListener('scroll', () => {
+      if(handled) return;
+      const scrollPosition = window.scrollY + window.innerHeight;
+      const textBottom = loveText.offsetTop + loveText.offsetHeight;
+      if(scrollPosition >= textBottom - 10){
+        handled = true;
+        showKirito();
+      }
+    });
+  }
+
+  function showKirito(){
+    document.getElementById("textSection").style.animation = "fadeOut 1s forwards";
+    setTimeout(() => {
+      document.getElementById("textSection").style.display = "none";
+      document.getElementById("kiritoBox").style.display = "block";
+      setTimeout(() => {
+        document.getElementById("kiritoBox").style.display = "none";
+        showFinalQuestion();
+      }, 6000);
+    }, 1000);
+  }
+
+  const finalQuestionDiv = document.getElementById('finalQuestion');
+  const stickerRain = document.getElementById('stickerRain');
+
+  function showFinalQuestion(){
+    clearInterval(heartsInterval);
+    clearInterval(dogInterval);
+    dogRain.innerHTML = '';
+    stickerRain.innerHTML = '';
+    document.body.style.background = "black";
+    finalQuestionDiv.style.display = "block";
+
+    document.getElementById("finalYes").onclick = () => {
+      finalQuestionDiv.style.display = "none";
+      rainLoveText();
+    };
+
+    document.getElementById("finalNo").onclick = () => {
+      finalQuestionDiv.style.display = "none";
+      rainBrokenHearts();
+    };
+  }
+
+  // Nueva lluvia con texto "❤️te amo❤️"
+  function rainLoveText(){
+    let count = 0;
+
+    function spawnLoveText(){
+      const t = document.createElement("div");
+      t.className = 'loveTextSticker';
+      t.innerText = "❤️te amo❤️";
+      t.style.left = Math.random()*window.innerWidth + "px";
+      stickerRain.appendChild(t);
+      count++;
+      setTimeout(() => {
+        if(t.parentElement) t.parentElement.removeChild(t);
+      }, 6000);
+    }
+
+    let interval = setInterval(() => {
+      if(count >= 100){
+        clearInterval(interval);
+        stickerRain.innerHTML = '';
+        alert("¡Sí! Una vida juntos, mi amor 💖");
+      }else{
+        spawnLoveText();
+      }
+    }, 120);
+  }
+
+  // Lluvia corazones rotos
+  function rainBrokenHearts(){
+    let count = 0;
+
+    function spawnBrokenHeart(){
+      const s = document.createElement("img");
+      s.className = "stickerBroken";
+      s.src = "https://i.imgur.com/O3L9rge.png"; 
+      s.style.left = Math.random()*window.innerWidth + "px";
+      stickerRain.appendChild(s);
+      count++;
+      setTimeout(() => {
+        if(s.parentElement) s.parentElement.removeChild(s);
+      }, 6000);
+    }
+
+    let interval = setInterval(() => {
+      if(count > 100){
+        clearInterval(interval);
+        stickerRain.innerHTML = '';
+        alert("Oh no... pero siempre hay esperanza 💔");
+      }else{
+        spawnBrokenHeart();
+      }
+    }, 120);
+  }
+</script>
+
+</body>
+</html>
+ 
+  
+  
+
+   
+   
+ 
+
+  
+
+   
+    
+
+  
+   
+  
+  
+   
+  
+   
+    
